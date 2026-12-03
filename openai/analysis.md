@@ -2,7 +2,7 @@
 
 This note compares two artifacts that both target **π**, from two different but related traditions:
 
-- `README.md` — *The Simplest Increment*: analytic dynamics and numerical analysis (the map `x → x + sin(x)`).
+- `README.md` — _The Simplest Increment_: analytic dynamics and numerical analysis (the map `x → x + sin(x)`).
 - `lean/ComparatorChallenges/PiExponent.lean` — Diophantine approximation: the claim that the irrationality exponent of π equals 2.
 
 ---
@@ -35,13 +35,13 @@ This note compares two artifacts that both target **π**, from two different but
 
 ## 2. Conceptual Comparison
 
-| Dimension | The Simplest Increment | Irrationality Exponent |
-| :--- | :--- | :--- |
-| **Perspective** | Constructive and generative: how fast can a value be pushed toward π? | Structural and obstructive: how tightly can fractions cluster around π? |
-| **Approximants** | Reals produced by evaluating a transcendental function (sin) | Rationals $p/q$, measured against their denominator |
-| **Rate** | Cubic in iterations: $\lvert e_n\rvert \approx C^{3^n}$, so about $\log_3\log(1/\varepsilon)$ steps | Power law in the denominator: $\lvert\pi - p/q\rvert \approx q^{-\mu}$ |
-| **Truth status** | Follows from Taylor series and the symmetry of sine about π | Open conjecture at the frontier of number theory |
-| **Tooling** | Computer algebra, exact rationals, slope fitting | Padé and hypergeometric constructions, arithmetic integrals, Lean 4 |
+| Dimension        | The Simplest Increment                                                                              | Irrationality Exponent                                                  |
+| :--------------- | :-------------------------------------------------------------------------------------------------- | :---------------------------------------------------------------------- |
+| **Perspective**  | Constructive and generative: how fast can a value be pushed toward π?                               | Structural and obstructive: how tightly can fractions cluster around π? |
+| **Approximants** | Reals produced by evaluating a transcendental function (sin)                                        | Rationals $p/q$, measured against their denominator                     |
+| **Rate**         | Cubic in iterations: $\lvert e_n\rvert \approx C^{3^n}$, so about $\log_3\log(1/\varepsilon)$ steps | Power law in the denominator: $\lvert\pi - p/q\rvert \approx q^{-\mu}$  |
+| **Truth status** | Follows from Taylor series and the symmetry of sine about π                                         | Open conjecture at the frontier of number theory                        |
+| **Tooling**      | Computer algebra, exact rationals, slope fitting                                                    | Padé and hypergeometric constructions, arithmetic integrals, Lean 4     |
 
 ---
 
@@ -55,11 +55,11 @@ This note compares two artifacts that both target **π**, from two different but
 - Exact rational certificates therefore require truncating sine, for example with Taylor polynomials.
 - Rational addresses therefore require truncating sine, for example with Taylor polynomials. (Earlier drafts called these "certificates". They are not verifiable on their own; checking one means recomputing π.)
 - The companion report places the length of these addresses in the **optimal logarithmic regime**: address length grows like $O(\log(1/\varepsilon))$. This measures address length, not closeness to the Diophantine optimum.
-   - A generic truncated address prefix $p/q$ achieves $|\pi - p/q| \approx q^{-c}$ with $c$ close to 1.
+  - A generic truncated address prefix $p/q$ achieves $|\pi - p/q| \approx q^{-c}$ with $c$ close to 1.
   - Only continued-fraction convergents reach exponent 2, and part 1 of the theorem asserts that nothing does essentially better.
 - So the two quantities answer different questions:
-  - RCC asks *how many bits per digit*, and a constant factor is allowed.
-  - $\mu(\pi)$ asks *how good the best possible fractions can be*.
+  - RCC asks _how many bits per digit_, and a constant factor is allowed.
+  - $\mu(\pi)$ asks _how good the best possible fractions can be_.
 - A cubic engine can be bit-optimal up to a constant factor without saying anything about $\mu(\pi)$.
 
 ### B. Where μ(π) = 2 sits on the Extension Ladder

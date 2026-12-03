@@ -1,25 +1,26 @@
 # Publication and Research Opportunities
 
-> **Scope.** An assessment of what in this cluster of drafts could be published now, what needs repair first, and which short- and mid-term research directions look worthwhile. It covers *The Simplest Increment* (`README.md`), RCC (`../RCC/README.md`), NAM (`../NAM/README.md`), TEL (`../TEL/README.md`), and the OpenAI-drafted bridges `analysis.md` and `diophantine_rcc.md`. It also considers `lean/ComparatorChallenges/PiExponent.lean`.
+> **Scope.** An assessment of what in this cluster of drafts could be published now, what needs repair first, and which short- and mid-term research directions look worthwhile. It covers _The Simplest Increment_ (`README.md`), RCC (`../RCC/README.md`), NAM (`../NAM/README.md`), TEL (`../TEL/README.md`), and the OpenAI-drafted bridges `analysis.md` and `diophantine_rcc.md`. It also considers `lean/ComparatorChallenges/PiExponent.lean`.
 >
 > **Bottom line.**
+>
 > - The mathematics in these drafts is almost entirely **known**. Their value is in synthesis, pedagogy, software and formalization, not in new theorems.
 > - The strongest near-term paper is an **expository bridge between bit-length of rational approximations and the irrationality exponent**, built on `diophantine_rcc.md`.
-> - Two quantitative claims in the RCC headline table look **wrong as stated** (Wallis, Nilakantha). One headline verdict in *The Simplest Increment* (logarithmic composite cost) depends on an unstated rounding step. All three must be fixed or verified before anything is submitted.
+> - Two quantitative claims in the RCC headline table look **wrong as stated** (Wallis, Nilakantha). One headline verdict in _The Simplest Increment_ (logarithmic composite cost) depends on an unstated rounding step. All three must be fixed or verified before anything is submitted.
 > - The most durable mid-term contributions are a **Lean formalization** of the κ–μ dictionary, and a **benchmark atlas** of measured engine efficiencies.
 
 ---
 
 ## 1. Inventory and Honest Novelty Assessment
 
-| Artifact | Core content | Prior art it must engage | Novelty | Publishable as |
-| :--- | :--- | :--- | :--- | :--- |
-| *Simplest Increment* | $x \mapsto x+\sin x$ converges cubically to π, from three Taylor conditions | Folklore iteration. Order-from-derivative-conditions is Schröder (1870) and Traub (1964). Newton on $\sin$, $x \mapsto x-\tan x$, is also cubic at π for the same reason | Low as research, good as pedagogy | Classroom/expository note |
-| RCC | Rank engines by bit-length of emitted rationals versus tolerance | Ko (1991) on real-number complexity; Brent (1976); binary splitting (Haible–Papanikolaou 1998); height theory | Low–moderate. The *reporting contract* and harness are the distinctive parts | Software or benchmark paper, after fixes |
-| NAM | Numbers as stepped digit-stream machines | Turing (1936), Weihrauch (2000), coinductive streams (Rutten), signed-digit exact reals (Avizienis, Edalat–Potts), iRRAM (Müller) | Low. The synthesis is self-acknowledged | Essay or position paper |
-| TEL | ℤ → ℚ → algebraic → transcendental → ℂ as one recurring mechanism | Standard field theory, Lindemann, Ostrowski | Low; pedagogical framing | Education or essay venue |
-| `diophantine_rcc.md` | Dictionary $\kappa \approx 2/c$, $\mu \le 2/(2-\kappa)$, ladder-ratio penalty $\mu \le 1+\tau/(c-1)$, history of μ(π) as an "efficiency race" | Linear-forms irrationality criterion (Hata, Nesterenko-type criteria, Bugeaud 2004). The τ-version is a standard lemma for sequences of arbitrary growth | Moderate *as exposition*. The framing "speed and Diophantine leverage pull in opposite directions" is clean and quotable | **Best near-term paper** |
-| `PiExponent.lean` | Formal statement of $\mu(\pi)=2$ | Mathlib (`irrational_pi`, Dirichlet approximation, continued fractions); curated collections of formalized open conjectures | N/A (it is an open problem) | Contribution to a conjecture collection; seed for a formalization project |
+| Artifact             | Core content                                                                                                                                  | Prior art it must engage                                                                                                                                                 | Novelty                                                                                                                  | Publishable as                                                            |
+| :------------------- | :-------------------------------------------------------------------------------------------------------------------------------------------- | :----------------------------------------------------------------------------------------------------------------------------------------------------------------------- | :----------------------------------------------------------------------------------------------------------------------- | :------------------------------------------------------------------------ |
+| _Simplest Increment_ | $x \mapsto x+\sin x$ converges cubically to π, from three Taylor conditions                                                                   | Folklore iteration. Order-from-derivative-conditions is Schröder (1870) and Traub (1964). Newton on $\sin$, $x \mapsto x-\tan x$, is also cubic at π for the same reason | Low as research, good as pedagogy                                                                                        | Classroom/expository note                                                 |
+| RCC                  | Rank engines by bit-length of emitted rationals versus tolerance                                                                              | Ko (1991) on real-number complexity; Brent (1976); binary splitting (Haible–Papanikolaou 1998); height theory                                                            | Low–moderate. The _reporting contract_ and harness are the distinctive parts                                             | Software or benchmark paper, after fixes                                  |
+| NAM                  | Numbers as stepped digit-stream machines                                                                                                      | Turing (1936), Weihrauch (2000), coinductive streams (Rutten), signed-digit exact reals (Avizienis, Edalat–Potts), iRRAM (Müller)                                        | Low. The synthesis is self-acknowledged                                                                                  | Essay or position paper                                                   |
+| TEL                  | ℤ → ℚ → algebraic → transcendental → ℂ as one recurring mechanism                                                                             | Standard field theory, Lindemann, Ostrowski                                                                                                                              | Low; pedagogical framing                                                                                                 | Education or essay venue                                                  |
+| `diophantine_rcc.md` | Dictionary $\kappa \approx 2/c$, $\mu \le 2/(2-\kappa)$, ladder-ratio penalty $\mu \le 1+\tau/(c-1)$, history of μ(π) as an "efficiency race" | Linear-forms irrationality criterion (Hata, Nesterenko-type criteria, Bugeaud 2004). The τ-version is a standard lemma for sequences of arbitrary growth                 | Moderate _as exposition_. The framing "speed and Diophantine leverage pull in opposite directions" is clean and quotable | **Best near-term paper**                                                  |
+| `PiExponent.lean`    | Formal statement of $\mu(\pi)=2$                                                                                                              | Mathlib (`irrational_pi`, Dirichlet approximation, continued fractions); curated collections of formalized open conjectures                                              | N/A (it is an open problem)                                                                                              | Contribution to a conjecture collection; seed for a formalization project |
 
 ---
 
@@ -39,7 +40,7 @@ $$P_N = \prod_{k=1}^{N}\frac{(2k)^2}{(2k-1)(2k+1)} = \frac{2^{4N}}{(2N+1)\binom{
 
 Wallis is worse by a **constant factor of about 2.2**. It is not worse by a log factor. RCC explicitly ignores constant factors, so by its own rules **Wallis and Leibniz land in the same tier**. The "load-bearing" Wallis-versus-Leibniz showcase needs one of two fixes:
 
-- **Reframe it as a leading-constant phenomenon.** This fits well with the κ column proposed in `diophantine_rcc.md` §9 and arguably *strengthens* the case for reporting leading constants.
+- **Reframe it as a leading-constant phenomenon.** This fits well with the κ column proposed in `diophantine_rcc.md` §9 and arguably _strengthens_ the case for reporting leading constants.
 - **Show the harness measures something else.** For example, it may be measuring unreduced fractions. If so, that contradicts RCC's own "exact reduction" principle.
 
 If the harness currently reports $N\log N$ for Wallis, the asymptotic fitter is probably misclassifying near-linear data. That is a good live test of the "disagreement is the interesting output" contract.
@@ -69,13 +70,13 @@ State explicitly which variant the harness runs. If it is the rounded one, say t
   - This needs a precise statement, for example "π is the least positive zero of $\sin$".
   - It also needs an acknowledgement that $\sin^{-1}(0)$ also contains 0, and that closure of ℚ under $\sin$ does not contain π.
 - **"Algebraic irrationals reach the optimum" (RCC).**
-  - Roth gives $(1+o(1))$-optimality of the *ideal* profile.
+  - Roth gives $(1+o(1))$-optimality of the _ideal_ profile.
   - It does not show that the binomial-series engine has $\kappa = 1$. Measure κ for that engine; it is likely above 1.
 - **"Information-theoretic floor."** `diophantine_rcc.md` has already renamed this the counting floor. The RCC README still uses the old wording in places. Harmonize the terminology everywhere.
 
 ### 2.5 Prior-art attribution in `diophantine_rcc.md`
 
-- The ladder-ratio bound $\mu \le 1 + \tau/(c-1)$ is a standard irrationality-measure lemma for approximating sequences with $q_{n+1} \le q_n^{\tau+o(1)}$. Present it as known and cite a canonical source, such as Bugeaud's *Approximation by Algebraic Numbers* or a recent irrationality-measure paper that states it. Present the *consequence for fast engines* as the expository point.
+- The ladder-ratio bound $\mu \le 1 + \tau/(c-1)$ is a standard irrationality-measure lemma for approximating sequences with $q_{n+1} \le q_n^{\tau+o(1)}$. Present it as known and cite a canonical source, such as Bugeaud's _Approximation by Algebraic Numbers_ or a recent irrationality-measure paper that states it. Present the _consequence for fast engines_ as the expository point.
 - The "no cubic engine can certify μ(π)=2" claim is true **of this lemma only**.
   - More precisely: certifying μ=2 needs $c-1 \ge \tau$ and $c \le \mu = 2$, which forces $\tau \le 1$.
   - It is not a theorem about all possible proofs. Say so explicitly.
@@ -85,7 +86,7 @@ State explicitly which variant the harness runs. If it is the rounded one, say t
 ### 2.6 Minor errata
 
 - **`diophantine_rcc.md` §2** says "Two lessons follow" but lists only one.
-- **§3.2** still says "ideal *certificate* profile". Change it to "address".
+- **§3.2** still says "ideal _certificate_ profile". Change it to "address".
 - **§5 table**: the Hata–Z–Z quality range should be $c \approx 1.14$–$1.16$, since $c = 1 + 1/(\mu-1)$.
 - **§11** has an empty bullet ("Where the answers meet:"), and its trailing glossary bullets are misplaced.
 - **`analysis.md` §3A** has a duplicated bullet: "Exact rational certificates…" next to "Rational addresses…".
@@ -101,15 +102,15 @@ State explicitly which variant the harness runs. If it is the rounded one, say t
   - the leading constant hidden inside "logarithmic bit cost" (κ),
   - the Diophantine quality (c), and
   - the irrationality exponent (μ).
-  Convergence *speed* is orthogonal to, and even antagonistic to, Diophantine leverage.
+    Convergence _speed_ is orthogonal to, and even antagonistic to, Diophantine leverage.
 - **Contents:**
   - the dictionary $\kappa \approx 2/c$ and $\mu \le 2/(2-\kappa)$;
   - the table converting Mahler → Zeilberger–Zudilin into κ;
   - Apéry's proof as an engine with $\kappa \approx 1.85$;
   - the τ-penalty and why Newton, Halley and cubic engines are poor witnesses;
   - worked examples: π convergents, √2, Liouville's number.
-  - **Add $e$.** Its continued fraction $[2;1,2,1,1,4,1,1,6,\dots]$ is an explicit, *independent* program. Its ladder is regular ($\tau \to 1$) and its quality tends to 2. It proves $\mu(e)=2$ from its own program, while its unbounded partial quotients keep it off the $+O(1)$ floor. This makes it the one natural constant that realizes "level 5" of the §8 ladder, which is the perfect foil for π.
-- **Venues:** *American Mathematical Monthly*, *Mathematical Intelligencer*, *Elemente der Mathematik*, *Mathematics Magazine*. Post to arXiv `math.HO` with cross-list `math.NT`.
+  - **Add $e$.** Its continued fraction $[2;1,2,1,1,4,1,1,6,\dots]$ is an explicit, _independent_ program. Its ladder is regular ($\tau \to 1$) and its quality tends to 2. It proves $\mu(e)=2$ from its own program, while its unbounded partial quotients keep it off the $+O(1)$ floor. This makes it the one natural constant that realizes "level 5" of the §8 ladder, which is the perfect foil for π.
+- **Venues:** _American Mathematical Monthly_, _Mathematical Intelligencer_, _Elemente der Mathematik_, _Mathematics Magazine_. Post to arXiv `math.HO` with cross-list `math.NT`.
 - **Readiness:** medium. The content exists. It needs rigorous statements (nonvanishing via two consecutive forms), correct attributions (§2.5), and a shorter, less philosophical §0.
 - **Effort:** 3–6 weeks.
 - **Risk:** referees may see it as purely expository. That is acceptable for these venues if the writing is tight and the attributions are honest.
@@ -122,7 +123,7 @@ State explicitly which variant the harness runs. If it is the rounded one, say t
   - comparison with Newton on $\sin$ and with Halley;
   - general "derivative engineering": for any $g$ with $g(\alpha)=0$, $g'(\alpha)=-1$ and $g^{(j)}(\alpha)=0$ for $2 \le j < k$, the iteration has order $k$;
   - a short closing section on why speed does not buy arithmetic insight, pointing to P1.
-- **Venues:** *College Mathematics Journal*, *Mathematical Gazette*, Monthly Notes.
+- **Venues:** _College Mathematics Journal_, _Mathematical Gazette_, Monthly Notes.
 - **Readiness:** high once the §2.4 overclaims are removed.
 - **Effort:** 1–2 weeks.
 - **Risk:** "known result". Mitigate by framing the note as pedagogy and citing Traub.
@@ -137,8 +138,8 @@ State explicitly which variant the harness runs. If it is the rounded one, say t
 - **Validation story:**
   - reproduce the published exponents of Apéry, Hata and Zeilberger–Zudilin numerically from their linear forms;
   - show the gcd/prime-power savings column recovering the known arithmetic improvements.
-  This is the strongest evidence that the instrument measures something real.
-- **Venues:** *Journal of Open Source Software* (software), *Experimental Mathematics* (if the validation section is substantial).
+    This is the strongest evidence that the instrument measures something real.
+- **Venues:** _Journal of Open Source Software_ (software), _Experimental Mathematics_ (if the validation section is substantial).
 - **Readiness:** low–medium. It depends on fixing §2.1–2.3 and implementing the new columns.
 - **Effort:** 1–3 months.
 
@@ -153,8 +154,8 @@ State explicitly which variant the harness runs. If it is the rounded one, say t
 
 ### P5. Essays: NAM and TEL
 
-- **NAM** fits an "ideas essay" track, such as ACM SPLASH *Onward! Essays*. Its honesty about undecidable equality, signed digits and p-adic locality is a selling point there.
-- **TEL** fits mathematics-education venues (*For the Learning of Mathematics*, *Mathematics Teacher*) or the *Intelligencer*. The "rotation of a lattice gives sin(1)" passage needs a precise construction before submission.
+- **NAM** fits an "ideas essay" track, such as ACM SPLASH _Onward! Essays_. Its honesty about undecidable equality, signed digits and p-adic locality is a selling point there.
+- **TEL** fits mathematics-education venues (_For the Learning of Mathematics_, _Mathematics Teacher_) or the _Intelligencer_. The "rotation of a lattice gives sin(1)" passage needs a precise construction before submission.
 - **Readiness:** medium. **Novelty:** low by design. Publish these only as essays, not as research.
 
 ### P6. A Constructivist Reading of Diophantine Approximation (philosophy of mathematics)
@@ -163,8 +164,8 @@ State explicitly which variant the harness runs. If it is the rounded one, say t
   - addresses must be generated by programs;
   - "almost every real" names no definable number;
   - the counting floor bounds height, not Kolmogorov information.
-  Together these form a coherent Bishop/Markov-style reading of metric Diophantine approximation.
-- **Venues:** *Philosophia Mathematica*, *Synthese*.
+    Together these form a coherent Bishop/Markov-style reading of metric Diophantine approximation.
+- **Venues:** _Philosophia Mathematica_, _Synthese_.
 - **Risk:** high. It must engage seriously with the existing constructive-analysis and Markov-school literature, which the drafts currently do not cite.
 - **Recommendation:** pursue this only after P1 is out.
 
@@ -208,21 +209,21 @@ State explicitly which variant the harness runs. If it is the rounded one, say t
 
 ## 7. Suggested Sequencing
 
-| Window | Deliverable |
-| :--- | :--- |
-| Weeks 1–2 | Fix §2 defects; harness re-run; P4 submission |
-| Weeks 2–4 | P2 submitted |
-| Months 1–2 | P1 drafted with the e example and correct attributions; arXiv preprint |
-| Months 2–4 | Harness columns plus linear-forms reproduction; P3 submitted |
-| Months 3–6 | P5 essays; start Lean dictionary formalization |
+| Window      | Deliverable                                                                     |
+| :---------- | :------------------------------------------------------------------------------ |
+| Weeks 1–2   | Fix §2 defects; harness re-run; P4 submission                                   |
+| Weeks 2–4   | P2 submitted                                                                    |
+| Months 1–2  | P1 drafted with the e example and correct attributions; arXiv preprint          |
+| Months 2–4  | Harness columns plus linear-forms reproduction; P3 submitted                    |
+| Months 3–6  | P5 essays; start Lean dictionary formalization                                  |
 | Months 6–18 | Formal finite μ(π) bound; simultaneous-approximation extension; P6 if warranted |
 
 ## 8. Literature Checklist
 
-- **Iteration order:** Schröder (1870); Traub, *Iterative Methods for the Solution of Equations* (1964); Borwein & Borwein, *Pi and the AGM* (1987).
-- **Irrationality measures:** Mahler (1953); Hata (1993, *Acta Arith.*); Rhin–Viola; Salikhov (2008); Zeilberger–Zudilin (2020); Apéry (1979) with van der Poorten's exposition; Bugeaud, *Approximation by Algebraic Numbers* (2004).
+- **Iteration order:** Schröder (1870); Traub, _Iterative Methods for the Solution of Equations_ (1964); Borwein & Borwein, _Pi and the AGM_ (1987).
+- **Irrationality measures:** Mahler (1953); Hata (1993, _Acta Arith._); Rhin–Viola; Salikhov (2008); Zeilberger–Zudilin (2020); Apéry (1979) with van der Poorten's exposition; Bugeaud, _Approximation by Algebraic Numbers_ (2004).
 - **Classical metric theory:** Dirichlet, Roth (1955), Khintchine; the continued fraction of $e$ (Euler) and the proof that $\mu(e)=2$.
-- **Complexity and computation:** Ko, *Complexity Theory of Real Functions* (1991); Weihrauch, *Computable Analysis* (2000); Brent (1976); Haible–Papanikolaou (1998); Bishop (1967).
+- **Complexity and computation:** Ko, _Complexity Theory of Real Functions_ (1991); Weihrauch, _Computable Analysis_ (2000); Brent (1976); Haible–Papanikolaou (1998); Bishop (1967).
 - **Exact real arithmetic:** Avizienis (signed digits), Edalat–Potts, Müller (iRRAM), Rutten (stream coalgebra).
 
 ## 9. Process Notes
